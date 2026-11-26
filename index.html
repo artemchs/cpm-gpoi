@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPM e grafo delle dipendenze</title>
+<meta name="description" content="Procedimento per individuare le attività critiche con il metodo CPM e il grafo delle dipendenze — GPOI">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0B1018;overflow:hidden}
+p,h1,h2,h3{margin:0}
+table{border-collapse:collapse}
+th{text-align:left;font-weight:600;border-bottom:2px solid #121A26}
+th,td{padding:.35em .6em}
+td{border-bottom:1px solid #CFC8B8}
+aside{display:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;display:none;overflow:hidden}
+#stage>section.active{display:flex}
+.wires{position:absolute;left:0;top:0}
+.graph>.node{z-index:1}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:#E8662E;transition:width .3s}
+#ui{position:fixed;right:16px;bottom:14px;display:flex;gap:8px;align-items:center;font:500 14px 'IBM Plex Sans',Arial,sans-serif;color:#B6BFCC;opacity:.35;transition:opacity .2s}
+#ui:hover{opacity:1}
+#ui button{background:#1D2737;color:#F4F1EA;border:1px solid #3A4557;border-radius:6px;width:34px;height:30px;font-size:16px;cursor:pointer}
+@media (prefers-reduced-motion: reduce){.rise,.fade,.cover-graph{animation:none!important}}
+</style>
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<main id="stage">
+<section id="cover" class="dark" data-transition="fade">
+<svg class="cover-graph" aria-label="Schema di un grafo con il percorso critico evidenziato" width="752" height="312" viewBox="0 0 752 312"><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M76 156 H112 M188 156 H224 M262 176 V264 H336 M412 264 H448 M524 264 H600 V176 M638 156 H672" stroke="#F07A45"/><path d="M262 136 V48 H376 M452 48 H600 V136" stroke="#6B7585"/></g><g fill="#F07A45"><rect x="0" y="134" width="76" height="44" rx="10"/><rect x="112" y="134" width="76" height="44" rx="10"/><rect x="224" y="134" width="76" height="44" rx="10"/><rect x="336" y="242" width="76" height="44" rx="10"/><rect x="448" y="242" width="76" height="44" rx="10"/><rect x="562" y="134" width="76" height="44" rx="10"/><rect x="672" y="134" width="76" height="44" rx="10"/></g><rect x="376" y="26" width="76" height="44" rx="10" fill="none" stroke="#6B7585" stroke-width="3"/></svg>
+<p class="eyebrow rise">GPOI · GESTIONE PROGETTO · TEMPI</p>
+<h1 class="cover-title rise" style="--i:1">Attività critiche e grafo delle dipendenze</h1>
+<p class="cover-sub rise" style="--i:2">Il metodo CPM — Critical Path Method</p>
+<div class="spacer"></div>
+<p class="names-label fade" style="--i:4">PRESENTANO</p>
+<div class="names fade" style="--i:5">
+<p class="name">[Nome 1]</p>
+<p class="name">[Nome 2]</p>
+<p class="name">[Nome 3]</p>
+<p class="name">[Nome 4]</p>
+</div>
+<aside>Persona 1. Presentazione del gruppo e dell’argomento: come si individuano le attività critiche di un progetto con il metodo CPM e il grafo delle dipendenze.</aside>
+</section>
+<section id="cpm">
+<p class="eyebrow">01 — IL METODO</p>
+<h2>CPM: il metodo del percorso critico</h2>
+<div class="split">
+<div class="lead rise">
+<p class="statement">Un’attività è <span class="hl">critica</span> se un suo ritardo fa slittare la fine dell’intero progetto.</p>
+<p class="body">Il CPM organizza nel tempo le attività ricavate dalla WBS, calcola la durata totale del progetto e mostra quali attività non hanno margine.</p>
+</div>
+<div class="facts">
+<div class="fact rise" style="--i:1"><p class="fact-k">GRAFO AON</p><p class="fact-v">Activity On Node: i nodi sono le attività, gli archi orientati sono le dipendenze.</p></div>
+<div class="fact rise" style="--i:2"><p class="fact-k">UN INIZIO, UNA FINE</p><p class="fact-v">Un solo nodo iniziale e uno finale. Se mancano, si aggiungono nodi fittizi di durata 0.</p></div>
+<div class="fact rise" style="--i:3"><p class="fact-k">CPM ≠ PERT</p><p class="fact-v">Il CPM usa durate certe (deterministiche); il PERT le tratta come variabili aleatorie.</p></div>
+</div>
+</div>
+<aside>Persona 1. Definire attività critica. Spiegare che il CPM è un modello reticolare basato sui grafi (AON), con un nodo iniziale e uno finale. Differenza con il PERT: durate fisse contro durate probabilistiche.</aside>
+</section>
+<section id="passi">
+<p class="eyebrow">01 — IL METODO</p>
+<h2>Il procedimento in sei passi</h2>
+<div class="steps">
+<div class="step rise" style="--i:0"><p class="step-n">1</p><p class="step-t">Dipendenze e durate</p><p class="step-d">Chi viene prima di chi, e quanto dura ogni attività.</p></div>
+<div class="step rise" style="--i:1"><p class="step-n">2</p><p class="step-t">Grafo delle dipendenze</p><p class="step-d">Attività sui nodi, dipendenze sugli archi orientati.</p></div>
+<div class="step rise" style="--i:2"><p class="step-n">3</p><p class="step-t">Date “al più presto”</p><p class="step-d">ES ed EF, calcolate in avanti dal nodo iniziale.</p></div>
+<div class="step rise" style="--i:3"><p class="step-n">4</p><p class="step-t">Fine del progetto</p><p class="step-d">L’EF più alto è la durata totale del progetto.</p></div>
+<div class="step rise" style="--i:4"><p class="step-n">5</p><p class="step-t">Date “al più tardi”</p><p class="step-d">LS ed LF, calcolate all’indietro dalla fine.</p></div>
+<div class="step key rise" style="--i:5"><p class="step-n">6</p><p class="step-t">Attività critiche</p><p class="step-d">Quelle senza margine: date presto e tardi coincidono.</p></div>
+</div>
+<aside>Persona 1. Elencare i sei passi e anticipare chi li spiega: passo 1 Persona 2, passo 2 Persona 3, passi 3–6 Persona 4.</aside>
+</section>
+<section id="tipi">
+<p class="eyebrow">02 — LE DIPENDENZE</p>
+<h2>Quattro tipi di dipendenza</h2>
+<div class="mnemo">
+<p class="mnemo-t">Prima lettera → attività <b>precedente</b> · seconda lettera → attività <b>attuale</b></p>
+<div class="legend">
+<div class="legend-i"><div class="swatch sw-prev"></div><p class="legend-t">precedente</p></div>
+<div class="legend-i"><div class="swatch sw-cur"></div><p class="legend-t">attuale</p></div>
+</div>
+</div>
+<div class="types">
+<div class="type rise" style="--i:0">
+<div class="type-head"><p class="type-code">FS</p><p class="type-tag">in serie</p></div>
+<svg aria-label="FS: l’attuale parte quando la precedente finisce" width="328" height="110" viewBox="0 0 328 110"><rect x="8" y="12" width="142" height="30" rx="6" fill="#B4AC9C"/><rect x="178" y="68" width="142" height="30" rx="6" fill="#E8662E"/><path d="M150 42 V55 H178 V68" fill="none" stroke="#121A26" stroke-width="3" stroke-linejoin="round"/><circle cx="150" cy="42" r="5" fill="#121A26"/><circle cx="178" cy="68" r="5" fill="#121A26"/></svg>
+<p class="type-name">Finish to Start</p>
+<p class="type-rule">L’attuale <b>inizia</b> solo quando la precedente è <b>finita</b>.</p>
+</div>
+<div class="type rise" style="--i:1">
+<div class="type-head"><p class="type-code">SS</p><p class="type-tag">in parallelo</p></div>
+<svg aria-label="SS: l’attuale parte dopo che la precedente è partita" width="328" height="110" viewBox="0 0 328 110"><rect x="8" y="12" width="212" height="30" rx="6" fill="#B4AC9C"/><rect x="64" y="68" width="240" height="30" rx="6" fill="#E8662E"/><path d="M8 42 V55 H64 V68" fill="none" stroke="#121A26" stroke-width="3" stroke-linejoin="round"/><circle cx="8" cy="42" r="5" fill="#121A26"/><circle cx="64" cy="68" r="5" fill="#121A26"/></svg>
+<p class="type-name">Start to Start</p>
+<p class="type-rule">L’attuale <b>inizia</b> solo quando la precedente è <b>iniziata</b>.</p>
+</div>
+<div class="type rise" style="--i:2">
+<div class="type-head"><p class="type-code">FF</p><p class="type-tag">in parallelo</p></div>
+<svg aria-label="FF: l’attuale finisce dopo che la precedente è finita" width="328" height="110" viewBox="0 0 328 110"><rect x="8" y="12" width="212" height="30" rx="6" fill="#B4AC9C"/><rect x="64" y="68" width="212" height="30" rx="6" fill="#E8662E"/><path d="M220 42 V55 H276 V68" fill="none" stroke="#121A26" stroke-width="3" stroke-linejoin="round"/><circle cx="220" cy="42" r="5" fill="#121A26"/><circle cx="276" cy="68" r="5" fill="#121A26"/></svg>
+<p class="type-name">Finish to Finish</p>
+<p class="type-rule">L’attuale <b>finisce</b> solo quando la precedente è <b>finita</b>.</p>
+</div>
+<div class="type rise" style="--i:3">
+<div class="type-head"><p class="type-code">SF</p><p class="type-tag">in parallelo</p></div>
+<svg aria-label="SF: l’attuale finisce dopo che la precedente è partita" width="328" height="110" viewBox="0 0 328 110"><rect x="120" y="12" width="200" height="30" rx="6" fill="#B4AC9C"/><rect x="8" y="68" width="166" height="30" rx="6" fill="#E8662E"/><path d="M120 42 V55 H174 V68" fill="none" stroke="#121A26" stroke-width="3" stroke-linejoin="round"/><circle cx="120" cy="42" r="5" fill="#121A26"/><circle cx="174" cy="68" r="5" fill="#121A26"/></svg>
+<p class="type-name">Start to Finish</p>
+<p class="type-rule">L’attuale <b>finisce</b> solo quando la precedente è <b>iniziata</b>.</p>
+</div>
+</div>
+<aside>Persona 2. Spiegare il trucco della sigla: prima lettera = precedente, seconda = attuale. FS è l’unica in serie, le altre permettono di lavorare in parallelo.</aside>
+</section>
+<section id="esempi">
+<p class="eyebrow">02 — LE DIPENDENZE</p>
+<h2>Un esempio per ciascun tipo</h2>
+<div class="ex-list">
+<div class="ex ex-first rise" style="--i:0"><p class="ex-code">FS</p><p class="ex-t"><b>Buttare la pasta</b> può iniziare solo quando <b>far bollire l’acqua</b> è finito.</p></div>
+<div class="ex rise" style="--i:1"><p class="ex-code">SS</p><p class="ex-t">Il <b>collaudo</b> può iniziare appena la <b>produzione del lotto</b> è iniziata: bastano i primi pezzi.</p></div>
+<div class="ex rise" style="--i:2"><p class="ex-code">FF</p><p class="ex-t"><b>Tinteggiare la stanza</b> può finire solo quando <b>togliere la tappezzeria</b> è finito, ma si può cominciare prima.</p></div>
+<div class="ex rise" style="--i:3"><p class="ex-code">SF</p><p class="ex-t">Il <b>turno di guardia</b> può finire solo quando il turno della <b>nuova guardia</b> è iniziato.</p></div>
+</div>
+<aside>Persona 2. Leggere gli esempi della vita quotidiana; nel copione ci sono anche gli esempi software del libro.</aside>
+</section>
+<section id="tabella">
+<p class="eyebrow">03 — IL CASO TRISIP</p>
+<h2>Passo 1: la tabella delle dipendenze</h2>
+<div class="tab-wrap">
+<table class="tab rise">
+<tr><th style="width:14%">WBS</th><th style="width:8%">n.</th><th style="width:46%">Attività</th><th style="width:16%">Predecessori</th><th style="width:16%;text-align:right">Durata (gg)</th></tr>
+<tr><td>1.1.1</td><td>1</td><td>Acquisizione ambiente sviluppo</td><td>0</td><td style="text-align:right">1</td></tr>
+<tr><td>1.1.2</td><td>2</td><td>Training</td><td>1</td><td style="text-align:right">4</td></tr>
+<tr><td>1.2.1</td><td>3</td><td>Progettazione</td><td>2</td><td style="text-align:right">7</td></tr>
+<tr><td>1.3.1</td><td>4</td><td>Interfaccia</td><td>3</td><td style="text-align:right">3</td></tr>
+<tr><td>1.3.2</td><td>5</td><td>Libreria di comunicazione</td><td>3</td><td style="text-align:right">3</td></tr>
+<tr><td>1.3.3</td><td>6</td><td>Test di comunicazione</td><td>5</td><td style="text-align:right">2</td></tr>
+<tr><td>1.3.4</td><td>7</td><td>Programma</td><td>4, 6</td><td style="text-align:right">7</td></tr>
+<tr><td>1.4.1</td><td>8</td><td>Installazione e collaudo</td><td>7</td><td style="text-align:right">2</td></tr>
+</table>
+<div class="side">
+<div class="note rise" style="--i:1"><p class="note-k">NODI FITTIZI</p><p class="note-v">0 = inizio e 9 = fine del progetto, entrambi con durata 0.</p></div>
+<div class="note rise" style="--i:2"><p class="note-k">SCELTE, NON REGOLE</p><p class="note-v">Le dipendenze sono coerenti ma non rigide: la Progettazione potrebbe dipendere dall’attività 1 invece che dal Training.</p></div>
+</div>
+</div>
+<aside>Persona 3. Le dipendenze nascono dall’esperienza del Project Manager e del team. Si numerano le attività e si indicano i predecessori. L’attività 7 ha due predecessori: 4 e 6.</aside>
+</section>
+<section id="grafo">
+<p class="eyebrow">03 — IL CASO TRISIP</p>
+<h2>Passo 2: il grafo delle dipendenze</h2>
+<p class="lede">Tutte le dipendenze sono FS. Su ogni nodo: numero, codice WBS, nome e durata.</p>
+<div class="graph">
+<svg class="wires fade" style="--i:7" width="1664" height="570" viewBox="0 0 1664 570" aria-hidden="true"><defs><marker id="ha" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#121A26"/></marker><marker id="hg" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6B7585"/></marker><marker id="ho" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F07A45"/></marker></defs><g fill="none" stroke-linejoin="round"><path d="M210 285 H242" stroke="#121A26" stroke-width="3" marker-end="url(#ha)"/><path d="M452 285 H484" stroke="#121A26" stroke-width="3" marker-end="url(#ha)"/><path d="M589 200 V85 H847" stroke="#121A26" stroke-width="3" marker-end="url(#ha)"/><path d="M589 370 V485 H726" stroke="#121A26" stroke-width="3" marker-end="url(#ha)"/><path d="M936 485 H968" stroke="#121A26" stroke-width="3" marker-end="url(#ha)"/><path d="M1057 85 H1315 V200" stroke="#121A26" stroke-width="3" marker-end="url(#ha)"/><path d="M1178 485 H1315 V370" stroke="#121A26" stroke-width="3" marker-end="url(#ha)"/><path d="M1420 285 H1452" stroke="#121A26" stroke-width="3" marker-end="url(#ha)"/></g></svg>
+<div class="node rise" style="left:0;top:200px;--i:0"><p class="n-code">1 · 1.1.1</p><p class="n-name">Acquisizione ambiente</p><p class="n-dur">1 gg</p></div>
+<div class="node rise" style="left:242px;top:200px;--i:1"><p class="n-code">2 · 1.1.2</p><p class="n-name">Training</p><p class="n-dur">4 gg</p></div>
+<div class="node rise" style="left:484px;top:200px;--i:2"><p class="n-code">3 · 1.2.1</p><p class="n-name">Progettazione</p><p class="n-dur">7 gg</p></div>
+<div class="node rise" style="left:847px;top:0;--i:3"><p class="n-code">4 · 1.3.1</p><p class="n-name">Interfaccia</p><p class="n-dur">3 gg</p></div>
+<div class="node rise" style="left:726px;top:400px;--i:3"><p class="n-code">5 · 1.3.2</p><p class="n-name">Libreria comunicazione</p><p class="n-dur">3 gg</p></div>
+<div class="node rise" style="left:968px;top:400px;--i:4"><p class="n-code">6 · 1.3.3</p><p class="n-name">Test comunicazione</p><p class="n-dur">2 gg</p></div>
+<div class="node rise" style="left:1210px;top:200px;--i:5"><p class="n-code">7 · 1.3.4</p><p class="n-name">Programma</p><p class="n-dur">7 gg</p></div>
+<div class="node rise" style="left:1452px;top:200px;--i:6"><p class="n-code">8 · 1.4.1</p><p class="n-name">Installazione e collaudo</p><p class="n-dur">2 gg</p></div>
+</div>
+<aside>Persona 3. Il grafo è una conseguenza diretta della tabella. Dopo la Progettazione il lavoro si divide in due rami (Interfaccia; Libreria e Test) che si ricongiungono nel Programma.</aside>
+</section>
+<section id="date">
+<p class="eyebrow">04 — DATE E PERCORSO CRITICO</p>
+<h2 style="margin-bottom:36px">Passi 3–5: date al più presto e al più tardi</h2>
+<div class="rules" style="margin-bottom:24px">
+<div class="rule-card rise" style="--i:0"><p class="rule-k">→ IN AVANTI · AL PIÙ PRESTO</p><p class="rule-v">ES = max EF predecessori · EF = ES + durata</p></div>
+<div class="rule-card rise" style="--i:1"><p class="rule-k">← ALL’INDIETRO · AL PIÙ TARDI</p><p class="rule-v">LF = min LS successori · LS = LF − durata</p></div>
+</div>
+<table class="dtab fade" style="--i:2">
+<tr><th style="width:6%">n.</th><th style="width:38%">Attività</th><th style="width:10%;text-align:right">Durata</th><th style="width:9%;text-align:right">ES</th><th style="width:9%;text-align:right">EF</th><th style="width:9%;text-align:right">LS</th><th style="width:9%;text-align:right">LF</th><th style="width:10%;text-align:right">Margine</th></tr>
+<tr><td>1</td><td>Acquisizione ambiente sviluppo</td><td style="text-align:right">1</td><td style="text-align:right">0</td><td style="text-align:right">1</td><td style="text-align:right">0</td><td style="text-align:right">1</td><td style="text-align:right;color:#A8401A">0</td></tr>
+<tr><td>2</td><td>Training</td><td style="text-align:right">4</td><td style="text-align:right">1</td><td style="text-align:right">5</td><td style="text-align:right">1</td><td style="text-align:right">5</td><td style="text-align:right;color:#A8401A">0</td></tr>
+<tr><td>3</td><td>Progettazione</td><td style="text-align:right">7</td><td style="text-align:right">5</td><td style="text-align:right">12</td><td style="text-align:right">5</td><td style="text-align:right">12</td><td style="text-align:right;color:#A8401A">0</td></tr>
+<tr class="row-slack"><td>4</td><td>Interfaccia</td><td style="text-align:right">3</td><td style="text-align:right">12</td><td style="text-align:right">15</td><td style="text-align:right">14</td><td style="text-align:right">17</td><td style="text-align:right">2</td></tr>
+<tr><td>5</td><td>Libreria di comunicazione</td><td style="text-align:right">3</td><td style="text-align:right">12</td><td style="text-align:right">15</td><td style="text-align:right">12</td><td style="text-align:right">15</td><td style="text-align:right;color:#A8401A">0</td></tr>
+<tr><td>6</td><td>Test di comunicazione</td><td style="text-align:right">2</td><td style="text-align:right">15</td><td style="text-align:right">17</td><td style="text-align:right">15</td><td style="text-align:right">17</td><td style="text-align:right;color:#A8401A">0</td></tr>
+<tr><td>7</td><td>Programma</td><td style="text-align:right">7</td><td style="text-align:right">17</td><td style="text-align:right">24</td><td style="text-align:right">17</td><td style="text-align:right">24</td><td style="text-align:right;color:#A8401A">0</td></tr>
+<tr><td>8</td><td>Installazione e collaudo</td><td style="text-align:right">2</td><td style="text-align:right">24</td><td style="text-align:right">26</td><td style="text-align:right">24</td><td style="text-align:right">26</td><td style="text-align:right;color:#A8401A">0</td></tr>
+</table>
+<aside>Persona 4. Date in giorni lavorativi dall’inizio (giorno 0); il libro usa date di calendario dal 1° gennaio 2021. In avanti si prende il massimo, all’indietro il minimo. Fine progetto (passo 4): EF dell’attività 8 = 26 giorni.</aside>
+</section>
+<section id="critico" class="dark">
+<p class="eyebrow">04 — DATE E PERCORSO CRITICO</p>
+<div class="crit-head">
+<div>
+<h2>Passo 6: il percorso critico</h2>
+<p class="lede" style="margin:8px 0 0">Margine = LS − ES. Margine 0 → attività critica.</p>
+</div>
+<div class="stat rise" style="--i:6"><p class="stat-n">26 giorni</p><p class="stat-l">1 → 2 → 3 → 5 → 6 → 7 → 8</p></div>
+</div>
+<div class="graph">
+<svg class="wires fade" style="--i:7" width="1664" height="570" viewBox="0 0 1664 570" aria-hidden="true"><defs><marker id="ha" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#121A26"/></marker><marker id="hg" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#6B7585"/></marker><marker id="ho" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#F07A45"/></marker></defs><g fill="none" stroke-linejoin="round"><path d="M210 285 H242" stroke="#F07A45" stroke-width="4" marker-end="url(#ho)"/><path d="M452 285 H484" stroke="#F07A45" stroke-width="4" marker-end="url(#ho)"/><path d="M589 200 V85 H847" stroke="#6B7585" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#hg)"/><path d="M589 370 V485 H726" stroke="#F07A45" stroke-width="4" marker-end="url(#ho)"/><path d="M936 485 H968" stroke="#F07A45" stroke-width="4" marker-end="url(#ho)"/><path d="M1057 85 H1315 V200" stroke="#6B7585" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#hg)"/><path d="M1178 485 H1315 V370" stroke="#F07A45" stroke-width="4" marker-end="url(#ho)"/><path d="M1420 285 H1452" stroke="#F07A45" stroke-width="4" marker-end="url(#ho)"/></g></svg>
+<div class="node crit rise" style="left:0;top:200px;--i:0"><p class="n-code">1 · 1.1.1</p><p class="n-name">Acquisizione ambiente</p><p class="n-dur">1 gg</p></div>
+<div class="node crit rise" style="left:242px;top:200px;--i:1"><p class="n-code">2 · 1.1.2</p><p class="n-name">Training</p><p class="n-dur">4 gg</p></div>
+<div class="node crit rise" style="left:484px;top:200px;--i:2"><p class="n-code">3 · 1.2.1</p><p class="n-name">Progettazione</p><p class="n-dur">7 gg</p></div>
+<div class="node rise" style="left:847px;top:0;--i:3"><p class="n-code">4 · 1.3.1</p><p class="n-name">Interfaccia</p><p class="n-dur">3 gg</p></div>
+<div class="node crit rise" style="left:726px;top:400px;--i:3"><p class="n-code">5 · 1.3.2</p><p class="n-name">Libreria comunicazione</p><p class="n-dur">3 gg</p></div>
+<div class="node crit rise" style="left:968px;top:400px;--i:4"><p class="n-code">6 · 1.3.3</p><p class="n-name">Test comunicazione</p><p class="n-dur">2 gg</p></div>
+<div class="node crit rise" style="left:1210px;top:200px;--i:5"><p class="n-code">7 · 1.3.4</p><p class="n-name">Programma</p><p class="n-dur">7 gg</p></div>
+<div class="node crit rise" style="left:1452px;top:200px;--i:6"><p class="n-code">8 · 1.4.1</p><p class="n-name">Installazione e collaudo</p><p class="n-dur">2 gg</p></div>
+<p class="slack fade" style="position:absolute;left:600px;top:20px;width:230px;margin:0;font-size:24px;text-align:right;--i:8">margine 2 gg</p>
+</div>
+<aside>Persona 4. Tutte le attività tranne l’Interfaccia hanno margine 0: sono critiche. L’Interfaccia può ritardare fino a 2 giorni senza spostare la fine del progetto. Chiusura e domande.</aside>
+</section>
+</main>
+<div id="bar"></div>
+<div id="ui"><button id="prev" aria-label="Slide precedente">‹</button><span id="num"></span><button id="next" aria-label="Slide successiva">›</button><button id="fs" aria-label="Schermo intero">⛶</button></div>
+<script>
+const st=document.getElementById('stage'),S=[...st.children],bar=document.getElementById('bar'),num=document.getElementById('num');
+let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${k}) translate(-50%,-50%)`;}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,j)=>s.classList.toggle('active',j===i));
+ bar.style.width=((i+1)/S.length*100)+'%';num.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+ else if(e.key==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+document.getElementById('prev').onclick=e=>{e.stopPropagation();go(i-1)};
+document.getElementById('next').onclick=e=>{e.stopPropagation();go(i+1)};
+document.getElementById('fs').onclick=e=>{e.stopPropagation();document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+document.addEventListener('click',e=>{if(e.target.closest('#ui'))return;go(e.clientX<innerWidth/3?i-1:i+1)});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(d<0?i+1:i-1);tx=null});
+fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
